@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kritank Singh — Lead Data Engineer</title>
-<meta name="description" content="Lead Data Engineer at Citi. Apache Spark performance engineering and terabyte-scale pipelines on Hadoop, Hive and HDFS.">
+<title>Kritank Singh | Data Engineer</title>
+<meta name="description" content="Quant Data Engineer at BlackRock, earlier Lead Data Engineer at Citi. I work on Spark pipelines and make them faster and cheaper to run.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -149,24 +149,23 @@
 </div>
 
 <header class="hero wrap" id="top">
-  <p class="eyebrow">Pune, India — Lead Data Engineer at Citi</p>
+  <p class="eyebrow">India · Quant Data Engineer at BlackRock</p>
   <h1>Kritank<br>Singh</h1>
   <p class="lede">
-    I make large data move fast. Five years of Apache Spark in production, at the scale where
-    <em>partition strategy, skew, and execution plans stop being theory</em> and start being the
-    difference between a job that finishes and a job that finishes on time.
+    I'm a data engineer. I spent a little over five years at Citi working with Apache Spark, and a lot of
+    that was <em>reading execution plans and fixing slow joins</em> on large risk datasets.
   </p>
 
   <div class="skew">
     <div class="skew-head">
-      <span>Partition runtime distribution — risk extract pipeline</span>
-      <span><b>8h 20m &rarr; 1h 48m</b> after redesign</span>
+      <span>What data skew looks like (illustration)</span>
+      <span>Extract run time: <b>8+ hours &rarr; under 2</b></span>
     </div>
     <div class="bars" id="bars" aria-hidden="true"></div>
     <div class="axis"><span>partition 0</span><span>partition 47</span></div>
     <p class="legend">
-      <span><i></i>Balanced partitions, after tuning</span>
-      <span class="h"><i></i>Skewed partition holding the whole job</span>
+      <span><i></i>Even partitions after tuning</span>
+      <span class="h"><i></i>One skewed partition holding up the job</span>
     </p>
     <p class="sr-only" style="position:absolute;left:-9999px">
       Chart: before tuning, one skewed partition ran far longer than the rest and held up the job.
@@ -179,31 +178,38 @@
   <h2>Work</h2>
 
   <div class="role">
-    <p class="role-meta"><b>Lead Data Engineer</b>Citi · Apr 2025 — Present</p>
+    <p class="role-meta"><b>Quant Data Engineer</b>BlackRock · Nov 2026 to now</p>
     <ul>
-      <li>Own the risk-score pipeline chain serving downstream risk models — <strong>multi-terabyte</strong> Hive and Parquet datasets on HDFS, joined through sequences tuned with broadcast thresholds, adaptive query execution, and salted partitioning.</li>
-      <li>Led an ETL redesign across <strong>500+ production extracts</strong>, consolidating redundant scans and rewriting execution plans. Roughly <strong>$1M saved annually</strong>.</li>
-      <li>Cut extract generation and transmission from <strong>over 8 hours to under 2</strong> by re-partitioning on join keys, removing wide shuffle transformations, and right-sizing executor memory and shuffle partitions.</li>
-      <li>Ran the Cloudera CDH to CDP platform migration across all 500+ extracts with <strong>zero downtime</strong>, validating output parity in parallel before cutover.</li>
-      <li>Driving the team's Spark Scala to PySpark migration on Spark 3, and writing the standardization framework behind it.</li>
+      <li>I work as a quant data modeller for Aladdin Financial Engineering.</li>
     </ul>
   </div>
 
   <div class="role">
-    <p class="role-meta"><b>Senior Data Engineer</b>Citi · Jul 2022 — Mar 2025</p>
+    <p class="role-meta"><b>Lead Data Engineer</b>Citi · Apr 2025 to Nov 2026</p>
     <ul>
-      <li>Built a Spark extract validation framework doing order-independent schema and row-level reconciliation, catching defects before production.</li>
-      <li>Resolved data skew and optimized reads of <strong>80GB+ Parquet part files</strong> on HDFS.</li>
-      <li>Built secure data exchange pipelines with external partners over Connect Direct, with retry, checksum verification, and audit logging.</li>
-      <li>Designed a reusable delta framework for column-level change detection, replacing per-pipeline bespoke logic across teams.</li>
+      <li>Owned the chain of risk-score pipelines that feeds downstream risk models. <strong>Multi-terabyte</strong> Hive and Parquet data on HDFS with skewed joins, which I tuned with broadcast thresholds, adaptive query execution and salted partitioning.</li>
+      <li>Led a redesign of the ETL logic across <strong>500+ production extracts</strong>. It saved about <strong>$1M a year</strong>.</li>
+      <li>Got extract generation and transfer down from <strong>over 8 hours to under 2</strong> by repartitioning on join keys, removing wide shuffles and resizing executor memory.</li>
+      <li>Led the move from Cloudera CDH to CDP for 500+ extracts with <strong>no downtime</strong>. We ran both side by side and compared the output before switching.</li>
+      <li>Moved the team from Spark Scala to PySpark (Spark 3) and wrote the shared framework and coding rules for it.</li>
     </ul>
   </div>
 
   <div class="role">
-    <p class="role-meta"><b>Data Engineer</b>Citi · Jul 2021 — Jul 2022</p>
+    <p class="role-meta"><b>Senior Data Engineer</b>Citi · Jul 2022 to Mar 2025</p>
     <ul>
-      <li>Integrated ETL processes with a centralized audit framework across <strong>1000+ scheduled jobs</strong>, replacing scattered manual tracking with one source of truth for job lineage.</li>
-      <li>Improved Spark job performance through partitioning, broadcast joins, and execution plan analysis on critical-path work.</li>
+      <li>Built a Spark framework that compares extract schemas and rows in any order, so defects were caught before production.</li>
+      <li>Fixed data skew and sped up reads of <strong>80GB+ Parquet part files</strong> on HDFS.</li>
+      <li>Built secure data exchange pipelines with outside partners over Connect Direct, with retries, checksum checks and audit logs.</li>
+      <li>Ran proofs of concept on Databricks and Delta Lake, and took the patterns that worked into production.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <p class="role-meta"><b>Data Engineer</b>Citi · Jul 2021 to Jul 2022</p>
+    <ul>
+      <li>Connected <strong>1,000+ jobs</strong> to one central audit framework, so job lineage and reconciliation could be checked in one place.</li>
+      <li>Sped up critical Spark jobs with partitioning, broadcast joins and execution plan analysis.</li>
     </ul>
   </div>
 </section>
@@ -213,14 +219,14 @@
 
   <div class="proj">
     <h3>Creator Analytics Platform</h3>
-    <p class="tech">Python · PySpark · AWS · Instagram Graph API · YouTube Data API v3</p>
-    <p>Benchmarks mid-tier creators against the leaders in their category. Nightly batch ingestion through the Instagram Business Discovery endpoint, with field batching, caching, and token lifecycle management to stay inside API rate limits. A PySpark gap-scoring engine computes per-creator performance deltas against tier-and-category benchmarks and ranks the recommendations.</p>
+    <p class="tech">Python · PySpark · AWS · Instagram Graph API · YouTube Data API v3 · Claude Code · MCP</p>
+    <p>Compares mid-size creators with the leaders in their category. A nightly batch pulls data from Instagram's Business Discovery endpoint, batching fields and caching to stay inside the API limits. A PySpark job scores the gap for each creator and ranks what to work on first.</p>
   </div>
 
   <div class="proj">
     <h3>Dynamic YARN Queue Selection</h3>
     <p class="tech">Bash · YARN · Apache Spark · Hadoop</p>
-    <p>A job-submission wrapper that inspects live queue capacity and routes Spark jobs to the least-contended queue at submit time, cutting scheduling wait on a shared on-premises cluster.</p>
+    <p>A small wrapper around job submission. It checks how full each queue is and sends the Spark job to the least busy one, so jobs wait less on a shared cluster.</p>
   </div>
 </section>
 
@@ -232,11 +238,13 @@
     <dt>Languages</dt>
     <dd>Python, Scala, SQL, Shell, Java, C++</dd>
     <dt>Storage</dt>
-    <dd>HDFS, Parquet, ORC, Avro, Delta Lake, AWS S3</dd>
+    <dd>HDFS, Parquet, ORC, Avro, Delta Lake</dd>
     <dt>Platform</dt>
-    <dd>Cloudera CDH and CDP, Databricks, AWS, Airflow, Autosys, Connect Direct, Jenkins, Git</dd>
+    <dd>Cloudera CDH and CDP, Databricks, Airflow, Autosys, Connect Direct, Jenkins, Git, AWS, Claude Code and MCP (the last three in my creator analytics project)</dd>
+    <dt>Learning</dt>
+    <dd>Snowflake. I've also done Anthropic's courses on Claude Code, MCP and evals</dd>
     <dt>Education</dt>
-    <dd>B.Tech Computer Science, MNNIT Allahabad — CGPA 8.8/10</dd>
+    <dd>B.Tech Computer Science, MNNIT Allahabad, CGPA 8.8/10</dd>
   </dl>
 </section>
 
@@ -249,7 +257,7 @@
 </section>
 
 <footer class="wrap">
-  <p>Built by Kritank Singh. Open to senior data engineering and distributed systems roles where scale is a real constraint.</p>
+  <p>Built by Kritank Singh. Happy to talk about Spark performance, data quality or moving off Hadoop.</p>
 </footer>
 
 <script>
